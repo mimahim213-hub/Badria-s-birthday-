@@ -1,4 +1,3 @@
-
 function page(passwordError = false) {
   return new Response(`<!DOCTYPE html>
 <html lang="en">
