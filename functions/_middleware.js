@@ -87,3 +87,4 @@ export async function onRequest({ request, env, next }) {
 
   return page();
 }
+// Password protection deployment update
