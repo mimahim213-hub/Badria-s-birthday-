@@ -38,3 +38,7 @@ body:has(#welcomeScreen.active) #starfall{opacity:1;visibility:visible}
 @media(prefers-reduced-motion:reduce){
   #starfall .falling-star{animation:none!important;opacity:.35}
 }
+
+/* Fine-tune each flame to meet the different candle heights in the cake artwork. */
+.cake-photo-scene .cake-flame.flame-one,.cake-photo-scene .cake-flame.flame-three{top:5.5%!important}
+.cake-photo-scene .cake-flame.flame-two{top:1.8%!important}
