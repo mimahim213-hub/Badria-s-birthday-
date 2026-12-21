@@ -180,6 +180,60 @@ input::placeholder{color:#ddd}
   .creator-label strong{font-size:12px}
 }
 
+/* NEW INTRO SCREEN — keeps the original light reveal as the next step */
+#introScreen{
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(82,49,105,.34),transparent 52%),
+    radial-gradient(ellipse at 0% 0%,rgba(255,194,112,.10),transparent 38%),
+    linear-gradient(155deg,#080713 0%,#151024 52%,#090713 100%);
+}
+.intro-card{
+  width:min(100%,440px);
+  padding:clamp(30px,8vw,48px) 24px;
+  border:1px solid rgba(255,215,122,.24);
+  border-radius:30px;
+  background:linear-gradient(145deg,rgba(255,255,255,.095),rgba(255,255,255,.025));
+  box-shadow:0 22px 80px rgba(0,0,0,.48),0 0 42px rgba(255,196,116,.07);
+  backdrop-filter:blur(18px);
+  overflow:hidden;
+}
+.intro-card:before{
+  content:"";position:absolute;inset:10px;border:1px solid rgba(255,226,166,.10);
+  border-radius:23px;pointer-events:none
+}
+.intro-emblem{
+  width:58px;height:58px;margin:0 auto 19px;display:grid;place-items:center;
+  border:1px solid rgba(255,220,151,.58);border-radius:50%;
+  color:#ffe5a7;font-size:30px;text-shadow:0 0 18px #ffd77a;
+  box-shadow:0 0 28px rgba(255,215,122,.16),inset 0 0 18px rgba(255,215,122,.08);
+  animation:introEmblemGlow 2.6s ease-in-out infinite alternate
+}
+@keyframes introEmblemGlow{to{transform:rotate(12deg) scale(1.06);box-shadow:0 0 38px rgba(255,215,122,.30),inset 0 0 22px rgba(255,215,122,.15)}}
+.intro-kicker{color:#e8c98c;font-size:10px;font-weight:700;letter-spacing:3px;margin-bottom:15px}
+.intro-title{
+  color:#f8d993;font-family:'Great Vibes',cursive;
+  font-size:clamp(54px,13vw,76px);line-height:1.03;margin:0 0 17px;
+  text-shadow:0 0 26px rgba(255,204,112,.42);animation:introTitleGlow 2.8s ease-in-out infinite alternate
+}
+@keyframes introTitleGlow{to{text-shadow:0 0 36px rgba(255,204,112,.72),0 0 70px rgba(255,166,125,.16)}}
+.intro-description{max-width:300px;margin:0 auto 27px;color:#e1d5c4;font-size:13px;line-height:1.8}
+.intro-button{
+  min-width:190px;padding:15px 27px;border:1px solid rgba(255,239,190,.5);border-radius:999px;
+  color:#24182a;background:linear-gradient(115deg,#ffe8ad 0%,#e8bd70 48%,#ffb5c8 100%);
+  box-shadow:0 8px 28px rgba(225,174,100,.25),0 0 24px rgba(255,194,132,.16);
+  font-size:15px;font-weight:800;letter-spacing:.3px;animation:introButtonPulse 2s ease-in-out infinite
+}
+.intro-button span{margin-left:8px;color:#76502e}
+@keyframes introButtonPulse{50%{transform:translateY(-2px);box-shadow:0 12px 36px rgba(225,174,100,.36),0 0 34px rgba(255,194,132,.24)}}
+.intro-footnote{margin:20px 0 0;color:#b9adbd;font-size:11px;letter-spacing:.2px}
+.intro-stars{position:absolute;inset:7% 0 auto;text-align:center;color:rgba(255,226,169,.48);font-size:17px;letter-spacing:5px;pointer-events:none;animation:introStars 3s ease-in-out infinite alternate}
+@keyframes introStars{to{opacity:.42;transform:translateY(8px)}}
+.intro-ambient{position:absolute;width:240px;height:240px;border-radius:50%;filter:blur(75px);opacity:.24;pointer-events:none;z-index:-1}
+.intro-ambient-one{left:-100px;top:12%;background:#e5a65c}
+.intro-ambient-two{right:-110px;bottom:8%;background:#a66bd0}
+@media(prefers-reduced-motion:reduce){.intro-emblem,.intro-title,.intro-button,.intro-stars{animation:none}}
+
 /* WELCOME */
 
 .welcome-name{
@@ -776,21 +830,13 @@ input::placeholder{color:#ddd}
 /* More natural balloon bobbing, soft gloss and gently moving strings. */
 #balloonScreen .balloon{
   transform-origin:50% 90%;
-  animation:shaderBalloonFloat 3.4s ease-in-out infinite,balloonGlossSweep 4.2s ease-in-out infinite;
-  background-size:100% 100%,100% 100%,240% 100%,100% 100%;
-  background-position:0 0,0 0,-150% 0,0 0;
+  animation:shaderBalloonFloat 3.4s ease-in-out infinite;
   box-shadow:inset -9px -11px 16px rgba(20,12,45,.25),
     inset 8px 7px 13px rgba(255,255,255,.62),
     inset 2px 0 5px rgba(255,255,255,.28),
     0 11px 22px rgba(10,5,28,.25),
     0 0 18px rgba(210,190,255,.12);
 }
-#balloonScreen #balloon1{background-image:radial-gradient(ellipse at 27% 17%,rgba(255,255,255,.98) 0 4%,rgba(255,255,255,.42) 8%,transparent 22%),radial-gradient(ellipse at 38% 38%,rgba(255,255,255,.48) 0 2%,transparent 13%),linear-gradient(108deg,transparent 28%,rgba(255,255,255,.08) 36%,rgba(255,255,255,.62) 43%,rgba(255,255,255,.13) 51%,transparent 62%),linear-gradient(145deg,#ffb2c8,#ff4f83)}
-#balloonScreen #balloon2{background-image:radial-gradient(ellipse at 27% 17%,rgba(255,255,255,.98) 0 4%,rgba(255,255,255,.42) 8%,transparent 22%),radial-gradient(ellipse at 38% 38%,rgba(255,255,255,.48) 0 2%,transparent 13%),linear-gradient(108deg,transparent 28%,rgba(255,255,255,.08) 36%,rgba(255,255,255,.62) 43%,rgba(255,255,255,.13) 51%,transparent 62%),linear-gradient(145deg,#c4b7ff,#7960f5)}
-#balloonScreen #balloon3{background-image:radial-gradient(ellipse at 27% 17%,rgba(255,255,255,.98) 0 4%,rgba(255,255,255,.42) 8%,transparent 22%),radial-gradient(ellipse at 38% 38%,rgba(255,255,255,.48) 0 2%,transparent 13%),linear-gradient(108deg,transparent 28%,rgba(255,255,255,.08) 36%,rgba(255,255,255,.62) 43%,rgba(255,255,255,.13) 51%,transparent 62%),linear-gradient(145deg,#ffe9a0,#ffb52e)}
-#balloonScreen #balloon4{background-image:radial-gradient(ellipse at 27% 17%,rgba(255,255,255,.98) 0 4%,rgba(255,255,255,.42) 8%,transparent 22%),radial-gradient(ellipse at 38% 38%,rgba(255,255,255,.48) 0 2%,transparent 13%),linear-gradient(108deg,transparent 28%,rgba(255,255,255,.08) 36%,rgba(255,255,255,.62) 43%,rgba(255,255,255,.13) 51%,transparent 62%),linear-gradient(145deg,#a4f5e8,#31cbb7)}
-#balloonScreen #balloon5{background-image:radial-gradient(ellipse at 27% 17%,rgba(255,255,255,.98) 0 4%,rgba(255,255,255,.42) 8%,transparent 22%),radial-gradient(ellipse at 38% 38%,rgba(255,255,255,.48) 0 2%,transparent 13%),linear-gradient(108deg,transparent 28%,rgba(255,255,255,.08) 36%,rgba(255,255,255,.62) 43%,rgba(255,255,255,.13) 51%,transparent 62%),linear-gradient(145deg,#ffc0ed,#ed69bd)}
-@keyframes balloonGlossSweep{0%,12%{background-position:0 0,0 0,-150% 0,0 0}78%,100%{background-position:0 0,0 0,150% 0,0 0}}
 #balloonScreen .balloon:before{
   width:1.5px;height:52px;opacity:.82;
   background:linear-gradient(to bottom,rgba(255,255,255,.82),rgba(220,208,255,.42),transparent);
@@ -867,7 +913,7 @@ body:before{
 .cake-photo-scene.cake-base-visible .handmade-cake-cutout{opacity:1;clip-path:inset(37% 0 0 0);transform:translateY(0) scale(1)}
 .cake-photo-scene.cake-full-visible .handmade-cake-cutout{clip-path:inset(0 0 0 0);transform:translateY(0) scale(1)}
 .cake-photo-scene.cake-full-visible:after{opacity:1;transform:scale(1.15)}
-.cake-flame{display:none;position:absolute;z-index:3;top:0.8%;width:13px;height:21px;line-height:1;pointer-events:none;transform:translateX(-50%);transform-origin:50% 95%;filter:drop-shadow(0 0 5px rgba(255,159,47,.8)) drop-shadow(0 0 11px rgba(255,91,24,.55));animation:realFlameDance .48s ease-in-out infinite alternate}
+.cake-flame{display:none;position:absolute;z-index:3;top:-2.2%;width:13px;height:21px;line-height:1;pointer-events:none;transform:translateX(-50%);transform-origin:50% 95%;filter:drop-shadow(0 0 5px rgba(255,159,47,.8)) drop-shadow(0 0 11px rgba(255,91,24,.55));animation:realFlameDance .48s ease-in-out infinite alternate}
 .cake-flame::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#fff8bd 0%,#ffe36b 28%,#ff9b32 68%,#f04a20 100%);clip-path:path("M 6.5 0 C 8 5 14 8 12 15 C 11 21 3 23 1 16 C -1 10 5 6 6.5 0 Z");border-radius:55% 45% 55% 45%}
 .cake-flame::after{content:"";position:absolute;left:4px;bottom:2px;width:5px;height:10px;border-radius:60% 40% 55% 45%;background:linear-gradient(#fffde0,#fff0a0);filter:blur(.3px)}
 .cake-flame.flame-one{left:39.6%}.cake-flame.flame-two{left:50%;width:13px;height:21px}.cake-flame.flame-three{left:60.4%}
@@ -1226,17 +1272,18 @@ button:focus-visible,.site-credit:focus-visible,.photo-slot img:focus-visible{
 </div>
 
 
-<!-- PIN SCREEN -->
-<section class="screen active" id="pinScreen">
-  <div class="card">
-    <div style="font-size:55px">🎁</div>
-    <h1 class="script">A Special Surprise</h1>
-    <p>Someone has prepared something special for you.</p>
-    <p class="gold">Enter the secret PIN to unlock your birthday surprise.</p>
-    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="Enter PIN">
-    <p id="pinError" style="color:#ff9cae"></p>
-    <button onclick="checkPin()">Unlock Surprise</button>
-    <p class="small">A little surprise is waiting for you...</p>
+<!-- ANIMATED INTRO SCREEN: Cloudflare handles the password protection. -->
+<section class="screen active" id="introScreen">
+  <div class="intro-ambient intro-ambient-one" aria-hidden="true"></div>
+  <div class="intro-ambient intro-ambient-two" aria-hidden="true"></div>
+  <div class="intro-stars" aria-hidden="true">✦　✧　✦　✧　✦　✧　✦</div>
+  <div class="card intro-card">
+    <div class="intro-emblem" aria-hidden="true">✧</div>
+    <p class="intro-kicker">A LITTLE MOMENT JUST FOR YOU</p>
+    <h1 class="intro-title">A Surprise<br>Awaits You</h1>
+    <p class="intro-description">Something special has been created just for you...</p>
+    <button class="intro-button" type="button" onclick="beginBirthdayExperience()">Let's Begin <span aria-hidden="true">✦</span></button>
+    <p class="intro-footnote">A little moment before the magic begins.</p>
   </div>
 </section>
 
@@ -1741,24 +1788,12 @@ function goTo(id){
   }
 }
 
-function checkPin(){
-  const pin=document.getElementById('pinInput').value;
-
-  if(pin==='1232'){
-    getAudio();
-    startBirthdayMusic();
-    document.getElementById('premiumMusicDock').style.display='flex';
-    document.getElementById('pinError').textContent='';
-    goTo('lightScreen');
-  }else{
-    document.getElementById('pinError').textContent='Incorrect PIN. Try again!';
-    playTone(180,0.3,'square',0.7);
-  }
+function beginBirthdayExperience(){
+  getAudio();
+  startBirthdayMusic();
+  document.getElementById('premiumMusicDock').style.display='flex';
+  goTo('lightScreen');
 }
-
-document.getElementById('pinInput').addEventListener('keydown',function(e){
-  if(e.key==='Enter')checkPin();
-});
 
 
 /* LIGHTS-ON BIRTHDAY REVEAL */
@@ -1998,7 +2033,7 @@ function restartSite(){
 
 <script>
 
-/* ===== PREMIUM INTERACTIONS (keeps existing PIN, music, cake and navigation logic) ===== */
+/* ===== PREMIUM INTERACTIONS (keeps existing music, cake and navigation logic) ===== */
 (function premiumBirthdayEnhancements(){
   const track=document.getElementById('birthdayTrack');
   const toggle=document.getElementById('musicToggle');
