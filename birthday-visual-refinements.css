@@ -1,0 +1,40 @@
+/* Badria birthday visual refinements — additive only */
+#starfall{
+  position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none;
+  opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s ease;
+}
+body:has(#welcomeScreen.active) #starfall{opacity:1;visibility:visible}
+#starfall .falling-star{
+  position:absolute;top:-8%;display:block;color:#fff4c9;line-height:1;
+  opacity:0;text-shadow:0 0 5px rgba(255,239,185,.9),0 0 13px rgba(255,202,116,.7);
+  filter:drop-shadow(0 0 5px rgba(255,241,190,.65));
+  will-change:transform,opacity;
+  animation-name:welcomeStarFall,welcomeStarTwinkle;
+  animation-timing-function:linear,ease-in-out;
+  animation-iteration-count:infinite,infinite;
+}
+@keyframes welcomeStarFall{
+  0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}
+  12%{opacity:.95}
+  72%{opacity:.85}
+  100%{transform:translate3d(22px,110vh,0) rotate(250deg);opacity:0}
+}
+@keyframes welcomeStarTwinkle{
+  0%,100%{filter:brightness(.72) drop-shadow(0 0 3px rgba(255,241,190,.55))}
+  50%{filter:brightness(1.55) drop-shadow(0 0 9px rgba(255,244,205,.95))}
+}
+/* Align each flame's lower tip with the candle wick on the cake artwork. */
+.cake-photo-scene .cake-flame{top:3%!important}
+/* Slightly richer rounded latex finish; existing colours and movement remain. */
+#balloonScreen .balloon{
+  border:1px solid rgba(255,255,255,.28);
+  filter:saturate(1.1) contrast(1.025);
+  box-shadow:inset -11px -13px 17px rgba(20,12,45,.29),
+    inset 9px 8px 15px rgba(255,255,255,.68),
+    inset 2px 0 7px rgba(255,255,255,.32),
+    0 12px 24px rgba(10,5,28,.28),
+    0 0 19px rgba(225,205,255,.16);
+}
+@media(prefers-reduced-motion:reduce){
+  #starfall .falling-star{animation:none!important;opacity:.35}
+}
