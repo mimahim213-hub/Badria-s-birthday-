@@ -1208,6 +1208,57 @@ button:focus-visible,.site-credit:focus-visible,.photo-slot img:focus-visible{
 @media(max-width:380px){#treeScreen .branching-tree-scene{height:510px;min-height:510px;}}
 @media(prefers-reduced-motion:reduce){#treeScreen.active .tree-blooms .bloom{animation:none;opacity:1;transform:translate(-50%,-50%) scale(1)}}
 </style>
+
+<style id="lets-begin-welcome-design">
+/* Elegant first screen replacing the in-site PIN lock; all later screens remain unchanged. */
+#pinScreen{position:relative;isolation:isolate;overflow:hidden;background:
+  radial-gradient(ellipse at 50% 42%,rgba(119,65,170,.34),transparent 47%),
+  radial-gradient(ellipse at 12% 12%,rgba(226,165,255,.13),transparent 35%),
+  radial-gradient(ellipse at 88% 86%,rgba(255,190,126,.12),transparent 34%),
+  linear-gradient(145deg,#10091f 0%,#1d1032 48%,#100b22 100%)}
+#pinScreen::before,#pinScreen::after{content:"";position:absolute;inset:-30%;pointer-events:none;z-index:-1}
+#pinScreen::before{background:repeating-radial-gradient(ellipse at center,transparent 0 58px,rgba(255,226,255,.025) 59px 60px);animation:launchBackdropDrift 28s linear infinite}
+#pinScreen::after{background:radial-gradient(ellipse at 50% 100%,rgba(255,191,126,.13),transparent 48%);opacity:.9}
+.launch-scene{position:relative;z-index:1;width:100%;min-height:100%;min-height:100svh;display:grid;place-items:center;padding:28px 16px 34px;overflow:hidden}
+.launch-card{position:relative;width:min(100%,430px);padding:clamp(27px,7vw,43px) clamp(20px,6vw,34px) 27px;text-align:center;border:1px solid rgba(255,226,190,.27);border-radius:29px;background:linear-gradient(155deg,rgba(255,255,255,.115),rgba(255,255,255,.045) 48%,rgba(255,220,244,.075));box-shadow:0 25px 75px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.2),0 0 45px rgba(199,132,255,.12);backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);animation:launchCardArrive 1.1s cubic-bezier(.2,.75,.25,1) both}
+.launch-card::before{content:"";position:absolute;inset:8px;border:1px solid rgba(255,225,191,.1);border-radius:22px;pointer-events:none}
+.launch-topline{display:flex;align-items:center;justify-content:center;gap:10px;color:#f1d5b1;font-size:9px;letter-spacing:2.3px;font-weight:700}
+.launch-topline span{width:20px;height:1px;background:linear-gradient(90deg,transparent,#e9c89f)}
+.launch-topline span:last-child{transform:scaleX(-1)}
+.launch-gift{position:relative;width:112px;height:112px;margin:19px auto 10px;display:grid;place-items:center}
+.launch-gift-glow{position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,rgba(255,203,144,.28),rgba(204,145,255,.12) 48%,transparent 72%);filter:blur(5px);animation:launchGlowPulse 3s ease-in-out infinite}
+.launch-gift-box{position:relative;font-size:64px;line-height:1;filter:drop-shadow(0 9px 15px rgba(0,0,0,.27));animation:launchGiftFloat 4s ease-in-out infinite}
+.launch-mini-star{position:absolute;right:8px;top:13px;color:#ffe7b7;font-size:20px;text-shadow:0 0 13px #ffdb9c;animation:launchTwinkle 2s ease-in-out infinite}
+.launch-eyebrow{margin:8px 0 11px;color:#d9bce9;font-size:9px;letter-spacing:2.4px;font-weight:700}
+.launch-title{margin:0;color:#fff5e9;font-family:Georgia,'Times New Roman',serif;font-size:clamp(37px,10vw,53px);font-weight:500;line-height:1.07;letter-spacing:-1.5px;text-shadow:0 3px 22px rgba(242,198,255,.16)}
+.launch-title em{color:#f3c99c;font-weight:500}
+.launch-copy{max-width:290px;margin:17px auto 18px;color:rgba(255,244,235,.76);font-size:13px;line-height:1.75}
+.launch-divider{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 auto 22px;color:#f5d2a5;font-size:12px}
+.launch-divider i{width:43px;height:1px;background:linear-gradient(90deg,transparent,rgba(244,205,160,.65),transparent)}
+.launch-button{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:17px;min-width:190px;padding:14px 25px;border:1px solid rgba(255,239,214,.75);border-radius:999px;background:linear-gradient(115deg,#f2d0a8,#fff0d7 48%,#e9c2ed);color:#38213f;font-size:14px;font-weight:800;letter-spacing:.45px;box-shadow:0 9px 28px rgba(229,179,218,.2),inset 0 1px 0 #fff;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease,filter .25s ease}
+.launch-button b{font-size:13px;color:#80518a}
+.launch-button:hover{transform:translateY(-3px);filter:brightness(1.06);box-shadow:0 14px 34px rgba(229,179,218,.3),inset 0 1px 0 #fff}
+.launch-button:active{transform:translateY(0) scale(.98)}
+.launch-footnote{margin:20px 0 0;color:rgba(239,213,238,.48);font-size:8px;letter-spacing:2px}
+.launch-orbit{position:absolute;width:min(88vw,480px);height:min(88vw,480px);border:1px solid rgba(236,203,255,.075);border-radius:50%;pointer-events:none}
+.launch-orbit-one{transform:scaleY(.48) rotate(-23deg);animation:launchOrbit 24s linear infinite}
+.launch-orbit-two{width:min(105vw,570px);height:min(105vw,570px);transform:scaleY(.42) rotate(31deg);border-color:rgba(255,211,166,.055);animation:launchOrbit 32s linear infinite reverse}
+.launch-spark{position:absolute;color:#f9dfb5;text-shadow:0 0 13px rgba(255,220,174,.8);pointer-events:none;animation:launchTwinkle 3s ease-in-out infinite}
+.launch-spark-a{top:15%;left:12%;font-size:20px}
+.launch-spark-b{top:24%;right:13%;font-size:24px;animation-delay:.9s}
+.launch-spark-c{bottom:17%;left:17%;font-size:17px;animation-delay:1.5s}
+.launch-spark-d{bottom:13%;right:15%;font-size:22px;animation-delay:2s}
+.launch-bottom-glow{position:absolute;bottom:-100px;left:50%;width:340px;height:170px;transform:translateX(-50%);border-radius:50%;background:rgba(206,139,255,.14);filter:blur(55px);pointer-events:none}
+@keyframes launchCardArrive{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes launchGiftFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes launchGlowPulse{0%,100%{transform:scale(.88);opacity:.65}50%{transform:scale(1.12);opacity:1}}
+@keyframes launchTwinkle{0%,100%{opacity:.35;transform:scale(.75) rotate(-12deg)}50%{opacity:1;transform:scale(1.18) rotate(12deg)}}
+@keyframes launchOrbit{from{rotate:0deg}to{rotate:360deg}}
+@keyframes launchBackdropDrift{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@media(max-width:380px){.launch-scene{padding:18px 13px}.launch-card{padding:25px 17px 23px;border-radius:25px}.launch-gift{width:94px;height:94px}.launch-gift-box{font-size:55px}.launch-copy{font-size:12px;margin-top:14px}.launch-title{font-size:39px}}
+@media(prefers-reduced-motion:reduce){.launch-card,.launch-gift-box,.launch-gift-glow,.launch-mini-star,.launch-spark,.launch-orbit,.launch-orbit-one,.launch-orbit-two{animation:none!important}}
+</style>
+
 </head>
 
 <body>
@@ -1226,17 +1277,33 @@ button:focus-visible,.site-credit:focus-visible,.photo-slot img:focus-visible{
 </div>
 
 
-<!-- PIN SCREEN -->
+<!-- WELCOME / LET'S BEGIN SCREEN (replaces the old in-site PIN screen) -->
 <section class="screen active" id="pinScreen">
-  <div class="card">
-    <div style="font-size:55px">🎁</div>
-    <h1 class="script">A Special Surprise</h1>
-    <p>Someone has prepared something special for you.</p>
-    <p class="gold">Enter the secret PIN to unlock your birthday surprise.</p>
-    <input id="pinInput" type="password" inputmode="numeric" maxlength="4" placeholder="Enter PIN">
-    <p id="pinError" style="color:#ff9cae"></p>
-    <button onclick="checkPin()">Unlock Surprise</button>
-    <p class="small">A little surprise is waiting for you...</p>
+  <div class="launch-scene" aria-label="Birthday surprise welcome screen">
+    <div class="launch-orbit launch-orbit-one" aria-hidden="true"></div>
+    <div class="launch-orbit launch-orbit-two" aria-hidden="true"></div>
+    <div class="launch-spark launch-spark-a" aria-hidden="true">✦</div>
+    <div class="launch-spark launch-spark-b" aria-hidden="true">✧</div>
+    <div class="launch-spark launch-spark-c" aria-hidden="true">✦</div>
+    <div class="launch-spark launch-spark-d" aria-hidden="true">✧</div>
+
+    <div class="launch-card">
+      <div class="launch-topline"><span></span> A LITTLE BIRTHDAY MAGIC <span></span></div>
+      <div class="launch-gift" aria-hidden="true">
+        <div class="launch-gift-glow"></div>
+        <div class="launch-gift-box">🎁</div>
+        <span class="launch-mini-star">✦</span>
+      </div>
+      <p class="launch-eyebrow">MADE WITH LOVE, JUST FOR YOU</p>
+      <h1 class="launch-title">A Surprise<br><em>Awaits You</em></h1>
+      <p class="launch-copy">A little world of wishes, memories and birthday magic is waiting to unfold.</p>
+      <div class="launch-divider"><span>✧</span><i></i><span>✦</span><i></i><span>✧</span></div>
+      <button class="launch-button" type="button" onclick="beginBirthdaySurprise()">
+        <span>Let's Begin</span><b aria-hidden="true">✦</b>
+      </button>
+      <p class="launch-footnote">YOUR SPECIAL DAY STARTS HERE</p>
+    </div>
+    <div class="launch-bottom-glow" aria-hidden="true"></div>
   </div>
 </section>
 
@@ -1741,24 +1808,12 @@ function goTo(id){
   }
 }
 
-function checkPin(){
-  const pin=document.getElementById('pinInput').value;
-
-  if(pin==='1232'){
-    getAudio();
-    startBirthdayMusic();
-    document.getElementById('premiumMusicDock').style.display='flex';
-    document.getElementById('pinError').textContent='';
-    goTo('lightScreen');
-  }else{
-    document.getElementById('pinError').textContent='Incorrect PIN. Try again!';
-    playTone(180,0.3,'square',0.7);
-  }
+function beginBirthdaySurprise(){
+  getAudio();
+  startBirthdayMusic();
+  document.getElementById('premiumMusicDock').style.display='flex';
+  goTo('lightScreen');
 }
-
-document.getElementById('pinInput').addEventListener('keydown',function(e){
-  if(e.key==='Enter')checkPin();
-});
 
 
 /* LIGHTS-ON BIRTHDAY REVEAL */
